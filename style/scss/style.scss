@@ -1,0 +1,712 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+$base-font: "Raleway", sans-serif;
+$h1-font: "Montserrat", sans-serif;
+$heading-font: "Kaushan Script", cursive;
+
+$color-black: #000000;
+$color-white: #FFFFFF;
+$color-warm-peach: #F4BF87;
+$color-golden-beige: #E4BE8D;
+$color-coral-pink: #F38281;
+$color-cream: #F9EFCF;
+$color-mint: #95E1D3;
+$color-gradient: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+
+$vp-tablet: 1024px;
+$vp-mobile: 767px;
+
+@mixin font ($fontSize, $lineHeight, $fontWeight) {
+    font-size: $fontSize;
+    line-height: $lineHeight;
+    font-weight: $fontWeight;
+}
+
+@mixin vp-1024 {
+    @media (max-width: $vp-tablet) {
+        @content;
+    }
+}
+
+@mixin vp-767 {
+    @media (max-width: $vp-mobile) {
+        @content;
+    }
+}
+
+body {
+    font-family: $base-font;
+    color: $color-black;
+}
+
+.container {
+    max-width: 1200px;
+    padding: 0 15px;
+    margin: 0 auto;
+
+    @include vp-1024 {
+        padding: 0 16px;
+    }
+}
+
+.header-banner-combo {
+    background: url('../../img/img_combo_bg.png') center/cover no-repeat;
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    &::before {
+        content: '';
+        width: 100%;
+        height: 100%;
+        background-image: $color-gradient;
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+}
+
+.header {
+    padding: 42px 0 27px;
+
+    @include vp-1024() {
+        padding: 26px 0 11px;
+    }
+
+    @include vp-767() {
+        padding: 19px 0 11px;
+    }
+
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        position: relative;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 98px;
+
+        @include vp-1024() {
+            width: 66px;
+        }
+
+        @include vp-767() {
+            width: 54px;
+        }
+    }
+
+    &__logo,
+    &__link {
+        color: $color-white;
+
+        &:hover,
+        &:focus-visible {
+            color: $color-warm-peach;
+        }
+
+        &:active {
+            color: $color-golden-beige;
+        }
+    }
+
+    &__logo svg,
+    &__link svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    &__wrapper {
+        display: flex;
+        gap: 17px;
+        align-items: center;
+        justify-content: flex-end;
+
+        @include vp-1024() {
+            gap: 28px;
+        }
+
+        @include vp-767() {
+            display: none;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 24px;
+    }
+
+    &__link {
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        outline: none;
+        background-color: transparent;
+        border: none;
+
+        @include vp-1024() {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    &__burger {
+        display: none;
+
+        @include vp-767() {
+            display: flex;
+            width: 24px;
+            height: 18px;
+            margin-right: 17px;
+        }
+    }
+}
+
+.nav {
+    &__list {
+        list-style: none;
+        display: flex;
+    }
+
+    &__item {
+        min-width: 114px;
+        width: 100%;
+        text-align: center;
+
+        @include vp-1024() {
+            min-width: 94px;
+        }
+    }
+
+    &__link {
+        @include font(14px, 16px, 600);
+        text-decoration: none;
+        text-align: center;
+        text-transform: uppercase;
+        color: $color-white;
+        outline: none;
+        display: block;
+        position: relative;
+
+        @include vp-1024() {
+            @include font(13px, 15px, 600);
+        }
+
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 85px;
+            height: 1px;
+            background-color: $color-warm-peach;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translate(-50%, 5px);
+            opacity: 0;
+
+            @include vp-1024() {
+                width: 70px;
+            }
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: $color-warm-peach;
+        }
+
+        &:active {
+            color: $color-golden-beige;
+        }
+
+        &:hover::before,
+        &:focus-visible::before,
+        &:active::before {
+            opacity: 1;
+        }
+    }
+}
+
+.banner {
+    padding: 71px 0 22px;
+    text-align: center;
+    color: $color-white;
+    margin-bottom: 60px;
+
+    @include vp-1024() {
+        padding: 52px 0 14px;
+    }
+
+    @include vp-767() {
+        padding: 34px 0 42px;
+    }
+
+    .container {
+        position: relative;
+    }
+
+    &__suptitle {
+        font-family: $heading-font;
+        @include font(64px, 93px, 400);
+        margin-bottom: 2px;
+
+        @include vp-1024() {
+            font-size: 48px;
+            line-height: 54px;
+            margin-bottom: 8px;
+        }
+
+        @include vp-767() {
+            font-size: 36px;
+            margin-bottom: 46px;
+        }
+    }
+
+    &__title {
+        font-family: $h1-font;
+        @include font(144px, 176px, 700);
+        text-transform: uppercase;
+        max-width: 848px;
+        margin: 0 auto 127.5px;
+        position: relative;
+
+        @include vp-1024() {
+            @include font(96px, 117px, 700);
+            max-width: 565px;
+            margin: 0 auto 89px;
+        }
+
+        @include vp-1024() {
+            @include font(48px, 59px, 700);
+            max-width: 283px;
+            margin: 0 auto 118px;
+        }
+
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 170px;
+            height: 4px;
+            background-color: $color-white;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translate(-50%, 53px);
+
+            @include vp-1024() {
+                width: 115px;
+                transform: translate(-50%, 39px);
+            }
+
+            @include vp-1024() {
+                width: 134px;
+                transform: translate(-50%, 67px);
+            }
+        }
+    }
+
+
+    &__btn {
+        border: 4px solid $color-white;
+        color: $color-white;
+        max-width: 370px;
+        width: 100%;
+        text-decoration: none;
+        text-transform: uppercase;
+        @include font(24px, 28px, 700);
+        padding: 26px;
+        margin: 0 auto 116px;
+        display: block;
+
+        @include vp-1024() {
+            max-width: 370px;
+            @include font(18px, 20px, 700);
+            padding: 17px;
+            margin: 0 auto 79px;
+        }
+
+        @include vp-1024() {
+            max-width: 285px;
+            margin: 0 auto 54px;
+        }
+    }
+
+    &__list {
+        list-style: none;
+        counter-reset: custom-counter;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+
+        @include vp-1024() {
+            gap: 20px;
+        }
+    }
+
+    &__item {
+        counter-increment: custom-counter;
+        position: relative;
+        max-width: 270px;
+        border-top: 4px solid $color-cream;
+        width: 100%;
+        padding: 21px 0 4px 48px;
+        @include font(18px, 21px, 500);
+        text-transform: uppercase;
+        color: $color-cream;
+        text-align: left;
+
+        @include vp-1024() {
+            max-width: 233px;
+            padding: 15px 0 2px 33px;
+        }
+
+        @include vp-767() {
+            max-width: 57px;
+            padding: 0;
+        }
+
+        & span {
+            @include vp-767() {
+                display: none;
+            }
+        }
+
+        &::before {
+            content: counter(custom-counter, decimal-leading-zero);
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            @include font(36px, 42px, 700);
+            text-transform: uppercase;
+
+            @include vp-1024() {
+                @include font(24px, 28px, 700)
+            }
+
+            @include vp-767() {
+                display: none;
+            }
+        }
+
+        &:first-child {
+            color: $color-white;
+            border-color: $color-white;
+        }
+
+        &:first-child::after {
+            content: "";
+            display: inline-block;
+            width: 70px;
+            height: 4px;
+            background-color: $color-coral-pink;
+            position: absolute;
+            top: -4px;
+            left: 0;
+
+            @include vp-1024() {
+                width: 64px;
+            }
+
+            @include vp-767() {
+                width: 100%;
+            }
+        }
+    }
+}
+
+.about {
+    margin-bottom: 68px;
+
+    @include vp-1024() {
+        margin-bottom: 59px;
+    }
+
+    &__heading {
+        margin-bottom: 96px;
+
+        @include vp-1024() {
+            margin-bottom: 82px;
+        }
+
+        @include vp-1024() {
+            margin-bottom: 33px;
+        }
+    }
+
+    &__gallery {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+        justify-content: center;
+        list-style-type: none;
+
+        @include vp-1024() {
+            gap: 16px;
+        }
+
+        @include vp-767() {
+            flex-direction: column;
+        }
+    }
+
+    &__gallery-link {
+        max-width: 370px;
+        width: 100%;
+        aspect-ratio: 370/338;
+        background-color: $color-mint;
+        position: relative;
+        display: block;
+        outline: none;
+
+        &:hover,
+        &:focus-visible {
+            .about__gallery-decoration {
+                opacity: 1;
+            }
+
+            .about__gallery-img {
+                visibility: hidden;
+            }
+        }
+
+        &:active {
+            .about__gallery-decoration {
+                opacity: 1;
+            }
+        }
+
+        @include vp-1024() {
+            max-width: 321px;
+            aspect-ratio: 1/0.88;
+        }
+
+        @include vp-767() {
+            max-width: 500px;
+            aspect-ratio: 288/258;
+
+            &:hover,
+            &:focus-visible {
+
+                .about__gallery-decoration {
+                    color: $color-mint;
+                }
+
+                .about__gallery-img {
+                    visibility: visible;
+                }
+            }
+        }
+    }
+
+    &__gallery-decoration {
+        width: 100%;
+        height: 100%;
+        background-image: $color-gradient;
+        bottom: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        gap: 30px;
+        color: $color-white;
+        display: flex;
+        transform: translate(-16px, -16px);
+        opacity: 0;
+
+        @include vp-1024() {
+            transform: translate(-7px, -6px);
+            gap: 25px;
+        }
+
+        @include vp-767() {
+            opacity: 1;
+            transform: unset;
+            width: 100%;
+            height: 33%;
+            flex-direction: row;
+            padding: 26px 0 26px 14px;
+            justify-content: flex-start;
+            gap: 30px;
+        }
+    }
+
+    &__gallery-svg {
+        width: 40px;
+        height: 40px;
+
+        @include vp-1024() {
+            width: 34px;
+            height: 34px;
+        }
+
+        @include vp-767() {
+            width: 31px;
+            height: 31px;
+        }
+    }
+
+    &__gallery-text {
+        @include font(24px, 28px, 500);
+        text-transform: uppercase;
+
+        @include vp-1024() {
+            font-size: 18px;
+            line-height: 24px;
+
+        }
+
+        @include vp-767() {
+            line-height: 21px;
+        }
+    }
+
+    &__gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+.heading {
+    text-align: center;
+
+    &__suptitle {
+        font-family: $heading-font;
+        @include font(30px, 44px, 400);
+        margin-bottom: 40px;
+
+        @include vp-1024() {
+            @include font(24px, 35px, 400);
+            margin-bottom: 19px;
+        }
+
+        @include vp-767() {
+            margin-bottom: 20px;
+        }
+    }
+
+    &__title {
+        @include font(36px, 42px, 900);
+        text-transform: uppercase;
+        margin-bottom: 79px;
+        position: relative;
+
+        @include vp-1024() {
+            @include font(24px, 28px, 900);
+            margin-bottom: 74px;
+        }
+
+        @include vp-1024() {
+            margin-bottom: 57px;
+        }
+
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 170px;
+            height: 4px;
+            background-color: $color-coral-pink;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translate(-50%, 41px);
+
+            @include vp-1024() {
+                width: 148px;
+            }
+
+            @include vp-767() {
+                width: 134px;
+                transform: translate(-50%, 35px);
+            }
+        }
+    }
+
+    &__text {
+        @include font(18px, 21px, 400);
+
+        @include vp-1024() {
+            @include font(14px, 16px, 400);
+        }
+    }
+}
+
+.achievements {
+    background-color: $color-mint;
+    margin-bottom: 100px;
+
+    @include vp-1024() {
+        margin-bottom: 46px;
+    }
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    color: $color-white;
+    table-layout: fixed;
+
+    &__row {
+        @include vp-767() {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &__cell {
+        width: 20%;
+        border: none;
+        border-left: 1px solid $color-white;
+        border-right: 1px solid $color-white;
+        padding: 64px 10px;
+
+        @include vp-1024() {
+            padding: 34px 10px;
+        }
+
+        @include vp-767() {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid $color-white;
+            padding: 13px 5px;
+
+            &:last-child {
+                grid-column: span 2;
+            }
+        }
+    }
+
+    &__number {
+        @include font(64px, 75px, 700);
+        margin-bottom: 34px;
+
+        @include vp-1024() {
+            @include font(48px, 56px, 700);
+            margin-bottom: 22px;
+        }
+    }
+
+    &__text {
+        @include font(24px, 28px, 500);
+
+        @include vp-1024() {
+            @include font(18px, 21px, 500);
+        }
+    }
+}
