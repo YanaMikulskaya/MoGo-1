@@ -20,6 +20,8 @@ $color-gradient: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 
 $vp-tablet: 1024px;
 $vp-mobile: 767px;
 
+$transition-300: linear 0.3s;
+
 @mixin font ($fontSize, $lineHeight, $fontWeight) {
     font-size: $fontSize;
     line-height: $lineHeight;
@@ -58,6 +60,7 @@ body {
     position: relative;
     width: 100%;
     height: 100%;
+    margin-bottom: 60px;
 
     &::before {
         content: '';
@@ -102,10 +105,16 @@ body {
         @include vp-767() {
             width: 54px;
         }
+
+        & svg {
+            width: 100%;
+            height: auto;
+        }
     }
 
     &__logo,
     &__link {
+        transition: color $transition-300;
         color: $color-white;
 
         &:hover,
@@ -114,14 +123,8 @@ body {
         }
 
         &:active {
-            color: $color-golden-beige;
+            color: $color-cream;
         }
-    }
-
-    &__logo svg,
-    &__link svg {
-        width: 100%;
-        height: 100%;
     }
 
     &__wrapper {
@@ -143,7 +146,11 @@ body {
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 24px;
+        gap: 35px;
+
+        @include vp-1024() {
+            gap: 24px;
+        }
     }
 
     &__link {
@@ -160,6 +167,16 @@ body {
         @include vp-1024() {
             width: 16px;
             height: 16px;
+        }
+
+        & svg {
+            @include vp-1024() {
+                transform: scale(0.85);
+            }
+
+            @include vp-767() {
+                transform: scale(1);
+            }
         }
     }
 
@@ -200,6 +217,7 @@ body {
         outline: none;
         display: block;
         position: relative;
+        transition: color $transition-300;
 
         @include vp-1024() {
             @include font(13px, 15px, 600);
@@ -208,7 +226,7 @@ body {
         &::before {
             content: "";
             display: inline-block;
-            width: 85px;
+            width: 75%;
             height: 1px;
             background-color: $color-warm-peach;
             position: absolute;
@@ -216,10 +234,7 @@ body {
             left: 50%;
             transform: translate(-50%, 5px);
             opacity: 0;
-
-            @include vp-1024() {
-                width: 70px;
-            }
+            transition: opacity $transition-300;
         }
 
         &:hover,
@@ -228,7 +243,7 @@ body {
         }
 
         &:active {
-            color: $color-golden-beige;
+            color: $color-cream;
         }
 
         &:hover::before,
@@ -243,24 +258,35 @@ body {
     padding: 71px 0 22px;
     text-align: center;
     color: $color-white;
-    margin-bottom: 60px;
 
     @include vp-1024() {
-        padding: 52px 0 14px;
+        padding: 66px 0 16px;
     }
 
     @include vp-767() {
-        padding: 34px 0 42px;
+        padding: 42px 0 42px;
     }
 
     .container {
         position: relative;
     }
 
+    &__heading {
+        margin-bottom: 112px;
+
+        @include vp-1024() {
+            margin-bottom: 75px;
+        }
+
+        @include vp-767() {
+            margin-bottom: 50px;
+        }
+    }
+
     &__suptitle {
         font-family: $heading-font;
         @include font(64px, 93px, 400);
-        margin-bottom: 2px;
+        margin-bottom: 8px;
 
         @include vp-1024() {
             font-size: 48px;
@@ -279,7 +305,7 @@ body {
         @include font(144px, 176px, 700);
         text-transform: uppercase;
         max-width: 848px;
-        margin: 0 auto 127.5px;
+        margin: 0 auto 125px;
         position: relative;
 
         @include vp-1024() {
@@ -288,7 +314,7 @@ body {
             margin: 0 auto 89px;
         }
 
-        @include vp-1024() {
+        @include vp-767() {
             @include font(48px, 59px, 700);
             max-width: 283px;
             margin: 0 auto 118px;
@@ -303,16 +329,16 @@ body {
             position: absolute;
             top: 100%;
             left: 50%;
-            transform: translate(-50%, 53px);
+            transform: translate(-50%, 47px);
 
             @include vp-1024() {
                 width: 115px;
-                transform: translate(-50%, 39px);
+                transform: translate(-50%, 34px);
             }
 
-            @include vp-1024() {
+            @include vp-767() {
                 width: 134px;
-                transform: translate(-50%, 67px);
+                transform: translate(-50%, 63px);
             }
         }
     }
@@ -326,20 +352,30 @@ body {
         text-decoration: none;
         text-transform: uppercase;
         @include font(24px, 28px, 700);
-        padding: 26px;
-        margin: 0 auto 116px;
+        padding: 21px;
+        margin: 0 auto;
         display: block;
+        transition: all $transition-300;
 
         @include vp-1024() {
-            max-width: 370px;
+            max-width: 318px;
             @include font(18px, 20px, 700);
-            padding: 17px;
-            margin: 0 auto 79px;
+            padding: 12px;
         }
 
-        @include vp-1024() {
+        @include vp-767() {
             max-width: 285px;
-            margin: 0 auto 54px;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: $color-white;
+            color: $color-golden-beige;
+        }
+
+        &:active {
+            color: $color-golden-beige;
+            border-color: $color-golden-beige;
         }
     }
 
@@ -362,7 +398,7 @@ body {
         max-width: 270px;
         border-top: 4px solid $color-cream;
         width: 100%;
-        padding: 21px 0 4px 48px;
+        padding: 38px 0 4px 44px;
         @include font(18px, 21px, 500);
         text-transform: uppercase;
         color: $color-cream;
@@ -370,7 +406,8 @@ body {
 
         @include vp-1024() {
             max-width: 233px;
-            padding: 15px 0 2px 33px;
+            padding: 24px 0 2px 31px;
+            @include font(14px, 16px, 500);
         }
 
         @include vp-767() {
@@ -435,13 +472,13 @@ body {
     }
 
     &__heading {
-        margin-bottom: 96px;
+        margin-bottom: 95px;
 
         @include vp-1024() {
             margin-bottom: 82px;
         }
 
-        @include vp-1024() {
+        @include vp-767() {
             margin-bottom: 33px;
         }
     }
@@ -454,11 +491,12 @@ body {
         list-style-type: none;
 
         @include vp-1024() {
-            gap: 16px;
+            gap: 20px;
         }
 
         @include vp-767() {
             flex-direction: column;
+            gap: 16px;
         }
     }
 
@@ -468,17 +506,18 @@ body {
         aspect-ratio: 370/338;
         background-color: $color-mint;
         position: relative;
-        display: block;
+        display: flex;
         outline: none;
 
         &:hover,
         &:focus-visible {
             .about__gallery-decoration {
                 opacity: 1;
+                transform: translate(-16px, -16px);
             }
 
             .about__gallery-img {
-                visibility: hidden;
+                opacity: 0;
             }
         }
 
@@ -490,22 +529,29 @@ body {
 
         @include vp-1024() {
             max-width: 321px;
-            aspect-ratio: 1/0.88;
+            aspect-ratio: 1/0.89;
+
+            &:hover,
+            &:focus-visible {
+                .about__gallery-decoration {
+                    transform: translate(-7px, -6px);
+                }
+            }
         }
 
         @include vp-767() {
-            max-width: 500px;
+            max-width: 100%;
             aspect-ratio: 288/258;
 
             &:hover,
             &:focus-visible {
-
                 .about__gallery-decoration {
                     color: $color-mint;
+                    transform: unset;
                 }
 
                 .about__gallery-img {
-                    visibility: visible;
+                    opacity: 1;
                 }
             }
         }
@@ -524,23 +570,22 @@ body {
         gap: 30px;
         color: $color-white;
         display: flex;
-        transform: translate(-16px, -16px);
         opacity: 0;
+        padding-top: 13px;
+        transition: all $transition-300;
 
         @include vp-1024() {
-            transform: translate(-7px, -6px);
             gap: 25px;
         }
 
         @include vp-767() {
-            opacity: 1;
-            transform: unset;
+            opacity: 1;          
             width: 100%;
-            height: 33%;
+            height: max-content;
             flex-direction: row;
-            padding: 26px 0 26px 14px;
+            padding: 26px 14px;
             justify-content: flex-start;
-            gap: 30px;
+            gap: 32px;
         }
     }
 
@@ -566,7 +611,6 @@ body {
         @include vp-1024() {
             font-size: 18px;
             line-height: 24px;
-
         }
 
         @include vp-767() {
@@ -578,7 +622,7 @@ body {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        display: block;
+        transform: opaopacity $transition-300;
     }
 }
 
@@ -603,7 +647,7 @@ body {
     &__title {
         @include font(36px, 42px, 900);
         text-transform: uppercase;
-        margin-bottom: 79px;
+        margin-bottom: 80px;
         position: relative;
 
         @include vp-1024() {
@@ -611,8 +655,8 @@ body {
             margin-bottom: 74px;
         }
 
-        @include vp-1024() {
-            margin-bottom: 57px;
+        @include vp-767() {
+            margin-bottom: 58px;
         }
 
         &::before {
@@ -624,7 +668,7 @@ body {
             position: absolute;
             top: 100%;
             left: 50%;
-            transform: translate(-50%, 41px);
+            transform: translate(-50%, 37px);
 
             @include vp-1024() {
                 width: 148px;
@@ -632,7 +676,7 @@ body {
 
             @include vp-767() {
                 width: 134px;
-                transform: translate(-50%, 35px);
+                transform: translate(-50%, 37px);
             }
         }
     }
@@ -653,38 +697,32 @@ body {
     @include vp-1024() {
         margin-bottom: 46px;
     }
-}
 
-.table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: center;
-    color: $color-white;
-    table-layout: fixed;
+    &__list {
+        color: $color-white;
+        list-style-type: none;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
 
-    &__row {
         @include vp-767() {
-            display: grid;
             grid-template-columns: 1fr 1fr;
         }
     }
 
-    &__cell {
-        width: 20%;
-        border: none;
+    &__item {
         border-left: 1px solid $color-white;
         border-right: 1px solid $color-white;
         padding: 64px 10px;
+        text-align: center;
 
         @include vp-1024() {
             padding: 34px 10px;
         }
 
         @include vp-767() {
-            width: 100%;
             border: none;
             border-bottom: 1px solid $color-white;
-            padding: 13px 5px;
+            padding: 13px 5px 12px;
 
             &:last-child {
                 grid-column: span 2;
@@ -694,7 +732,7 @@ body {
 
     &__number {
         @include font(64px, 75px, 700);
-        margin-bottom: 34px;
+        margin-bottom: 19px;
 
         @include vp-1024() {
             @include font(48px, 56px, 700);

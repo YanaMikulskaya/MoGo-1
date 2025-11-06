@@ -25,6 +25,7 @@ body {
   position: relative;
   width: 100%;
   height: 100%;
+  margin-bottom: 60px;
 }
 .header-banner-combo::before {
   content: "";
@@ -72,18 +73,19 @@ body {
     width: 54px;
   }
 }
+.header__logo svg {
+  width: 100%;
+  height: auto;
+}
 .header__logo, .header__link {
+  transition: color linear 0.3s;
   color: #FFFFFF;
 }
 .header__logo:hover, .header__logo:focus-visible, .header__link:hover, .header__link:focus-visible {
   color: #F4BF87;
 }
 .header__logo:active, .header__link:active {
-  color: #E4BE8D;
-}
-.header__logo svg, .header__link svg {
-  width: 100%;
-  height: 100%;
+  color: #F9EFCF;
 }
 .header__wrapper {
   display: flex;
@@ -105,7 +107,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 24px;
+  gap: 35px;
+}
+@media (max-width: 1024px) {
+  .header__actions {
+    gap: 24px;
+  }
 }
 .header__link {
   width: 24px;
@@ -122,6 +129,16 @@ body {
   .header__link {
     width: 16px;
     height: 16px;
+  }
+}
+@media (max-width: 1024px) {
+  .header__link svg {
+    transform: scale(0.85);
+  }
+}
+@media (max-width: 767px) {
+  .header__link svg {
+    transform: scale(1);
   }
 }
 .header__burger {
@@ -161,6 +178,7 @@ body {
   outline: none;
   display: block;
   position: relative;
+  transition: color linear 0.3s;
 }
 @media (max-width: 1024px) {
   .nav__link {
@@ -172,7 +190,7 @@ body {
 .nav__link::before {
   content: "";
   display: inline-block;
-  width: 85px;
+  width: 75%;
   height: 1px;
   background-color: #F4BF87;
   position: absolute;
@@ -180,17 +198,13 @@ body {
   left: 50%;
   transform: translate(-50%, 5px);
   opacity: 0;
-}
-@media (max-width: 1024px) {
-  .nav__link::before {
-    width: 70px;
-  }
+  transition: opacity linear 0.3s;
 }
 .nav__link:hover, .nav__link:focus-visible {
   color: #F4BF87;
 }
 .nav__link:active {
-  color: #E4BE8D;
+  color: #F9EFCF;
 }
 .nav__link:hover::before, .nav__link:focus-visible::before, .nav__link:active::before {
   opacity: 1;
@@ -200,27 +214,39 @@ body {
   padding: 71px 0 22px;
   text-align: center;
   color: #FFFFFF;
-  margin-bottom: 60px;
 }
 @media (max-width: 1024px) {
   .banner {
-    padding: 52px 0 14px;
+    padding: 66px 0 16px;
   }
 }
 @media (max-width: 767px) {
   .banner {
-    padding: 34px 0 42px;
+    padding: 42px 0 42px;
   }
 }
 .banner .container {
   position: relative;
+}
+.banner__heading {
+  margin-bottom: 112px;
+}
+@media (max-width: 1024px) {
+  .banner__heading {
+    margin-bottom: 75px;
+  }
+}
+@media (max-width: 767px) {
+  .banner__heading {
+    margin-bottom: 50px;
+  }
 }
 .banner__suptitle {
   font-family: "Kaushan Script", cursive;
   font-size: 64px;
   line-height: 93px;
   font-weight: 400;
-  margin-bottom: 2px;
+  margin-bottom: 8px;
 }
 @media (max-width: 1024px) {
   .banner__suptitle {
@@ -242,7 +268,7 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   max-width: 848px;
-  margin: 0 auto 127.5px;
+  margin: 0 auto 125px;
   position: relative;
 }
 @media (max-width: 1024px) {
@@ -254,7 +280,7 @@ body {
     margin: 0 auto 89px;
   }
 }
-@media (max-width: 1024px) {
+@media (max-width: 767px) {
   .banner__title {
     font-size: 48px;
     line-height: 59px;
@@ -272,18 +298,18 @@ body {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translate(-50%, 53px);
+  transform: translate(-50%, 47px);
 }
 @media (max-width: 1024px) {
   .banner__title::before {
     width: 115px;
-    transform: translate(-50%, 39px);
+    transform: translate(-50%, 34px);
   }
 }
-@media (max-width: 1024px) {
+@media (max-width: 767px) {
   .banner__title::before {
     width: 134px;
-    transform: translate(-50%, 67px);
+    transform: translate(-50%, 63px);
   }
 }
 .banner__btn {
@@ -296,25 +322,32 @@ body {
   font-size: 24px;
   line-height: 28px;
   font-weight: 700;
-  padding: 26px;
-  margin: 0 auto 116px;
+  padding: 21px;
+  margin: 0 auto;
   display: block;
+  transition: all linear 0.3s;
 }
 @media (max-width: 1024px) {
   .banner__btn {
-    max-width: 370px;
+    max-width: 318px;
     font-size: 18px;
     line-height: 20px;
     font-weight: 700;
-    padding: 17px;
-    margin: 0 auto 79px;
+    padding: 12px;
   }
 }
-@media (max-width: 1024px) {
+@media (max-width: 767px) {
   .banner__btn {
     max-width: 285px;
-    margin: 0 auto 54px;
   }
+}
+.banner__btn:hover, .banner__btn:focus-visible {
+  background-color: #FFFFFF;
+  color: #E4BE8D;
+}
+.banner__btn:active {
+  color: #E4BE8D;
+  border-color: #E4BE8D;
 }
 .banner__list {
   list-style: none;
@@ -335,7 +368,7 @@ body {
   max-width: 270px;
   border-top: 4px solid #F9EFCF;
   width: 100%;
-  padding: 21px 0 4px 48px;
+  padding: 38px 0 4px 44px;
   font-size: 18px;
   line-height: 21px;
   font-weight: 500;
@@ -346,7 +379,10 @@ body {
 @media (max-width: 1024px) {
   .banner__item {
     max-width: 233px;
-    padding: 15px 0 2px 33px;
+    padding: 24px 0 2px 31px;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 500;
   }
 }
 @media (max-width: 767px) {
@@ -416,14 +452,14 @@ body {
   }
 }
 .about__heading {
-  margin-bottom: 96px;
+  margin-bottom: 95px;
 }
 @media (max-width: 1024px) {
   .about__heading {
     margin-bottom: 82px;
   }
 }
-@media (max-width: 1024px) {
+@media (max-width: 767px) {
   .about__heading {
     margin-bottom: 33px;
   }
@@ -437,12 +473,13 @@ body {
 }
 @media (max-width: 1024px) {
   .about__gallery {
-    gap: 16px;
+    gap: 20px;
   }
 }
 @media (max-width: 767px) {
   .about__gallery {
     flex-direction: column;
+    gap: 16px;
   }
 }
 .about__gallery-link {
@@ -451,14 +488,15 @@ body {
   aspect-ratio: 370/338;
   background-color: #95E1D3;
   position: relative;
-  display: block;
+  display: flex;
   outline: none;
 }
 .about__gallery-link:hover .about__gallery-decoration, .about__gallery-link:focus-visible .about__gallery-decoration {
   opacity: 1;
+  transform: translate(-16px, -16px);
 }
 .about__gallery-link:hover .about__gallery-img, .about__gallery-link:focus-visible .about__gallery-img {
-  visibility: hidden;
+  opacity: 0;
 }
 .about__gallery-link:active .about__gallery-decoration {
   opacity: 1;
@@ -466,19 +504,23 @@ body {
 @media (max-width: 1024px) {
   .about__gallery-link {
     max-width: 321px;
-    aspect-ratio: 1/0.88;
+    aspect-ratio: 1/0.89;
+  }
+  .about__gallery-link:hover .about__gallery-decoration, .about__gallery-link:focus-visible .about__gallery-decoration {
+    transform: translate(-7px, -6px);
   }
 }
 @media (max-width: 767px) {
   .about__gallery-link {
-    max-width: 500px;
+    max-width: 100%;
     aspect-ratio: 288/258;
   }
   .about__gallery-link:hover .about__gallery-decoration, .about__gallery-link:focus-visible .about__gallery-decoration {
     color: #95E1D3;
+    transform: unset;
   }
   .about__gallery-link:hover .about__gallery-img, .about__gallery-link:focus-visible .about__gallery-img {
-    visibility: visible;
+    opacity: 1;
   }
 }
 .about__gallery-decoration {
@@ -494,25 +536,25 @@ body {
   gap: 30px;
   color: #FFFFFF;
   display: flex;
-  transform: translate(-16px, -16px);
   opacity: 0;
+  padding-top: 13px;
+  transition: all linear 0.3s;
 }
 @media (max-width: 1024px) {
   .about__gallery-decoration {
-    transform: translate(-7px, -6px);
     gap: 25px;
   }
 }
 @media (max-width: 767px) {
   .about__gallery-decoration {
     opacity: 1;
-    transform: unset;
     width: 100%;
-    height: 33%;
+    height: -moz-max-content;
+    height: max-content;
     flex-direction: row;
-    padding: 26px 0 26px 14px;
+    padding: 26px 14px;
     justify-content: flex-start;
-    gap: 30px;
+    gap: 32px;
   }
 }
 .about__gallery-svg {
@@ -553,7 +595,7 @@ body {
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
-  display: block;
+  transform: opaopacity linear 0.3s;
 }
 
 .heading {
@@ -584,7 +626,7 @@ body {
   line-height: 42px;
   font-weight: 900;
   text-transform: uppercase;
-  margin-bottom: 79px;
+  margin-bottom: 80px;
   position: relative;
 }
 @media (max-width: 1024px) {
@@ -595,9 +637,9 @@ body {
     margin-bottom: 74px;
   }
 }
-@media (max-width: 1024px) {
+@media (max-width: 767px) {
   .heading__title {
-    margin-bottom: 57px;
+    margin-bottom: 58px;
   }
 }
 .heading__title::before {
@@ -609,7 +651,7 @@ body {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translate(-50%, 41px);
+  transform: translate(-50%, 37px);
 }
 @media (max-width: 1024px) {
   .heading__title::before {
@@ -619,7 +661,7 @@ body {
 @media (max-width: 767px) {
   .heading__title::before {
     width: 134px;
-    transform: translate(-50%, 35px);
+    transform: translate(-50%, 37px);
   }
 }
 .heading__text {
@@ -644,64 +686,59 @@ body {
     margin-bottom: 46px;
   }
 }
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: center;
+.achievements__list {
   color: #FFFFFF;
-  table-layout: fixed;
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
 }
 @media (max-width: 767px) {
-  .table__row {
-    display: grid;
+  .achievements__list {
     grid-template-columns: 1fr 1fr;
   }
 }
-.table__cell {
-  width: 20%;
-  border: none;
+.achievements__item {
   border-left: 1px solid #FFFFFF;
   border-right: 1px solid #FFFFFF;
   padding: 64px 10px;
+  text-align: center;
 }
 @media (max-width: 1024px) {
-  .table__cell {
+  .achievements__item {
     padding: 34px 10px;
   }
 }
 @media (max-width: 767px) {
-  .table__cell {
-    width: 100%;
+  .achievements__item {
     border: none;
     border-bottom: 1px solid #FFFFFF;
-    padding: 13px 5px;
+    padding: 13px 5px 12px;
   }
-  .table__cell:last-child {
+  .achievements__item:last-child {
     grid-column: span 2;
   }
 }
-.table__number {
+.achievements__number {
   font-size: 64px;
   line-height: 75px;
   font-weight: 700;
-  margin-bottom: 34px;
+  margin-bottom: 19px;
 }
 @media (max-width: 1024px) {
-  .table__number {
+  .achievements__number {
     font-size: 48px;
     line-height: 56px;
     font-weight: 700;
     margin-bottom: 22px;
   }
 }
-.table__text {
+.achievements__text {
   font-size: 24px;
   line-height: 28px;
   font-weight: 500;
 }
 @media (max-width: 1024px) {
-  .table__text {
+  .achievements__text {
     font-size: 18px;
     line-height: 21px;
     font-weight: 500;
