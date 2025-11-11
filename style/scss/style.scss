@@ -64,7 +64,6 @@ body {
 }
 
 .header-banner-combo {
-    background: url('../../img/img_combo_bg.png') center/cover no-repeat;
     position: relative;
     width: 100%;
     height: 100%;
@@ -78,11 +77,174 @@ body {
         position: absolute;
         left: 0;
         top: 0;
+        z-index: 2;
+    }
+
+    .bannerSwiper {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 1;
+    }
+
+    &__swiper-wrapper {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+
+    .bannerSwiper-pagination {
+        position: absolute;
+        bottom: 81px;
+        left: 0;
+        z-index: 10;
+        text-align: center;
+
+        @include vp-1024() {
+            bottom: 53px;
+        }
+
+        @include vp-767() {
+            bottom: 39px;
+        }
+    }
+
+    .swiper-pagination-bullet {
+        height: 4px;
+        width: 270px;
+        border-radius: 0;
+        opacity: 1;        
+        background: $color-cream;
+        background-color: $color-cream;
+        outline: none;
+        transition: background-color $transition-300;
+
+        @include vp-1024() {
+            max-width: 233px;
+        }
+
+        @include vp-767() {
+            max-width: 57px;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: $color-coral-pink;
+
+            @include vp-767() {
+                background-color: $color-white;
+            }
+        }
+    }
+
+    .swiper-pagination-bullet-active {
+        background-color: $color-white;
+        position: relative;
+
+        &::after {
+            content: "";
+            display: inline-block;
+            width: 70px;
+            height: 4px;
+            background-color: $color-coral-pink;
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            @include vp-1024() {
+                width: 64px;
+            }
+
+            @include vp-767() {
+                width: 100%;
+            }
+        }
+    }
+
+    .swiper-horizontal>.swiper-pagination-bullets,
+    .swiper-pagination-horizontal.swiper-pagination-bullets {
+        .swiper-pagination-bullet {
+            margin: 0 15px;
+
+            @include vp-1024() {
+                margin: 0 10px;
+            }
+        }
+    }
+
+    .append-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        width: 100%;
+        z-index: 10;
+
+        @include vp-1024() {
+            gap: 20px;
+            bottom: 14px;
+        }
+    }
+
+    .slide {
+        max-width: 270px;
+        width: 100%;
+        @include font(18px, 21px, 500);
+        text-transform: uppercase;
+        color: $color-cream;
+        text-align: left;
+        text-decoration: none;
+        outline: none;
+        transition: color $transition-300;
+
+        &-active {
+            color: $color-white;
+        }
+
+
+        @include vp-1024() {
+            max-width: 233px;
+            @include font(14px, 16px, 500);
+        }
+
+        @include vp-767() {
+            display: none;
+        }
+
+        span {
+            @include font(36px, 42px, 700);
+            text-transform: uppercase;
+            padding-right: 5px;
+
+            @include vp-1024() {
+                @include font(24px, 28px, 700)
+            }
+        }
+
+        &:hover, &:focus-visible {
+            color: $color-coral-pink;
+        }
     }
 }
 
 .header {
     padding: 42px 0 27px;
+    position: relative;
+    z-index: 5;
 
     @include vp-1024() {
         padding: 26px 0 11px;
@@ -264,16 +426,18 @@ body {
 }
 
 .banner {
-    padding: 71px 0 22px;
+    padding: 71px 0 49px;
     text-align: center;
     color: $color-white;
+    position: relative;
+    z-index: 5;
 
     @include vp-1024() {
-        padding: 66px 0 16px;
+        padding: 66px 0;
     }
 
     @include vp-767() {
-        padding: 42px 0 42px;
+        padding: 42px 0;
     }
 
     .container {
@@ -281,14 +445,14 @@ body {
     }
 
     &__heading {
-        margin-bottom: 112px;
+        margin-bottom: 130px;
 
         @include vp-1024() {
-            margin-bottom: 75px;
+            margin-bottom: 70px;
         }
 
         @include vp-767() {
-            margin-bottom: 50px;
+            margin-bottom: 55px;
         }
     }
 
@@ -406,7 +570,7 @@ body {
         counter-increment: custom-counter;
         position: relative;
         max-width: 270px;
-        border-top: 4px solid $color-cream;
+
         width: 100%;
         padding: 38px 0 4px 44px;
         @include font(18px, 21px, 500);
@@ -445,30 +609,6 @@ body {
 
             @include vp-767() {
                 display: none;
-            }
-        }
-
-        &:first-child {
-            color: $color-white;
-            border-color: $color-white;
-        }
-
-        &:first-child::after {
-            content: "";
-            display: inline-block;
-            width: 70px;
-            height: 4px;
-            background-color: $color-coral-pink;
-            position: absolute;
-            top: -4px;
-            left: 0;
-
-            @include vp-1024() {
-                width: 64px;
-            }
-
-            @include vp-767() {
-                width: 100%;
             }
         }
     }
@@ -1141,6 +1281,7 @@ body {
         width: 100%;
         color: $color-light-gray;
         outline: none;
+        margin-left: auto;
         cursor: pointer;
         align-items: center;
         transition: color $transition-300;
@@ -2340,7 +2481,7 @@ body {
 
     &__content {
         display: grid;
-        grid-template-columns: minmax(317px, 370px) minmax(402px, 470px) minmax(233px, 270px);
+        grid-template-columns: 37fr 47fr 27fr;
         gap: 30px;
         padding-bottom: 42px;
         border-bottom: 1px solid $color-light-gray;

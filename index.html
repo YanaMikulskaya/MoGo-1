@@ -16,6 +16,21 @@
 
 <body>
     <div class="header-banner-combo">
+        <div class="swiper bannerSwiper">
+            <div class="swiper-wrapper header-banner-combo__swiper-wrapper">
+                <div class="swiper-slide"><img src="img/img_combo_bg.png" alt="1"></div>
+                <div class="swiper-slide"><img src="img/img_design_bg.jpg" alt="2"></div>
+                <div class="swiper-slide"><img src="img/img_blog_bg.jpg" alt="3"></div>
+                <div class="swiper-slide"><img src="img/img_work_5.jpg" alt="4"></div>
+            </div>
+        </div>
+        <div class="bannerSwiper-pagination"></div>
+        <div class="append-buttons">
+            <a href="#" class="slide"><span>01</span>intro</a>
+            <a href="#" class="slide"><span>02</span>worck</a>
+            <a href="#" class="slide"><span>03</span>about</a>
+            <a href="#" class="slide"><span>04</span>contacts</a>
+        </div>
         <header class="header">
             <div class="container">
                 <a href="#" class="header__logo">
@@ -102,12 +117,6 @@
                     <h1 class="banner__title">Welcome to MoGo</h1>
                     <a href="#" class="banner__btn">learn more</a>
                 </div>
-                <ol class="banner__list">
-                    <li class="banner__item"><span>intro</span></li>
-                    <li class="banner__item"><span>worck</span></li>
-                    <li class="banner__item"><span>about</span></li>
-                    <li class="banner__item"><span>contacts</span></li>
-                </ol>
             </div>
         </section>
     </div>
@@ -424,7 +433,7 @@
                                 </svg>
                             </div>
                             <h3 class="service__title">photography</h3>
-                            <button class="service__btn btn__arrow" type="button">
+                            <button class="service__btn" type="button">
                                 <svg class="service__closed" width="31" height="18" viewBox="0 0 31 18" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <line y1="-1" x2="22.2282" y2="-1"
@@ -480,7 +489,7 @@
                                 </svg>
                             </div>
                             <h3 class="service__title">creativity</h3>
-                            <button class="service__btn btn__arrow" type="button">
+                            <button class="service__btn" type="button">
                                 <svg class="service__closed" width="31" height="18" viewBox="0 0 31 18" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <line y1="-1" x2="22.2282" y2="-1"
@@ -534,7 +543,7 @@
                                 </svg>
                             </div>
                             <h3 class="service__title">web design</h3>
-                            <button class="service__btn btn__arrow" type="button">
+                            <button class="service__btn" type="button">
                                 <svg class="service__closed" width="31" height="18" viewBox="0 0 31 18" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <line y1="-1" x2="22.2282" y2="-1"
@@ -1603,7 +1612,8 @@
                         </div>
                     </div>
                     <form class="contact__form form" action="POST">
-                        <input class="form__field" type="email" name="email" placeholder="Your Email" aria-label="Email">
+                        <input class="form__field" type="email" name="email" placeholder="Your Email"
+                            aria-label="Email">
                         <button class="form__btn">subscribe</button>
                     </form>
                 </div>
@@ -1619,7 +1629,7 @@
                                 <p class="post__date">jan.9.22.15</p>
                             </a>
                         </li>
-                         <li class="blogs__item post">
+                        <li class="blogs__item post">
                             <div class="post__wrapp">
                                 <img class="post__img" src="img/img_post_2.jpg" alt="Photo">
                             </div>
@@ -1628,7 +1638,7 @@
                                 <p class="post__date">jan.9.22.15</p>
                             </a>
                         </li>
-                         <li class="blogs__item post">
+                        <li class="blogs__item post">
                             <div class="post__wrapp">
                                 <img class="post__img" src="img/img_post_3.jpg" alt="Photo">
                             </div>
@@ -1642,15 +1652,24 @@
                 <div class="footer__instagram instagram">
                     <h3 class="footer__title instagram__title">instagram</h3>
                     <ul class="instagram__list">
-                        <li class="instagram__item"><img src="img/img_instagram_1.jpg" alt="Photo" class="instagram__img"></li>
-                        <li class="instagram__item"><img src="img/img_instagram_2.jpg" alt="Photo" class="instagram__img"></li>
-                        <li class="instagram__item"><img src="img/img_instagram_3.jpg" alt="Photo" class="instagram__img"></li>
-                        <li class="instagram__item"><img src="img/img_instagram_4.jpg" alt="Photo" class="instagram__img"></li>
-                        <li class="instagram__item"><img src="img/img_instagram_5.jpg" alt="Photo" class="instagram__img"></li>
-                        <li class="instagram__item"><img src="img/img_instagram_6.jpg" alt="Photo" class="instagram__img"></li>
-                        <li class="instagram__item"><img src="img/img_instagram_7.jpg" alt="Photo" class="instagram__img"></li>
-                        <li class="instagram__item"><img src="img/img_instagram_8.jpg" alt="Photo" class="instagram__img"></li>
-                        <li class="instagram__item"><img src="img/img_instagram_9.jpg" alt="Photo" class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_1.jpg" alt="Photo"
+                                class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_2.jpg" alt="Photo"
+                                class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_3.jpg" alt="Photo"
+                                class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_4.jpg" alt="Photo"
+                                class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_5.jpg" alt="Photo"
+                                class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_6.jpg" alt="Photo"
+                                class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_7.jpg" alt="Photo"
+                                class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_8.jpg" alt="Photo"
+                                class="instagram__img"></li>
+                        <li class="instagram__item"><img src="img/img_instagram_9.jpg" alt="Photo"
+                                class="instagram__img"></li>
                     </ul>
                     <a href="#" class="instagram__link">see all photos</a>
                 </div>
@@ -1671,6 +1690,76 @@
                 el: ".swiper-pagination",
             },
         });
+
+        var swiper = new Swiper(".bannerSwiper", {
+            pagination: {
+                el: ".bannerSwiper-pagination",
+                clickable: true,
+            },
+        });
+
+        document.querySelector('.append-buttons')?.addEventListener('click', function (e) {
+            if (e.target.closest('.slide')) {
+                const buttons = Array.from(document.querySelectorAll('.slide'));
+                const index = buttons.indexOf(e.target.closest('.slide'));
+                if (index !== -1) {
+                    swiper.slideTo(index);
+                }
+            }
+        });
+        swiper.on('activeIndexChange', function () {
+            const buttons = document.querySelectorAll('.slide');
+            buttons.forEach(btn => btn.classList.remove('slide-active'));
+
+            const realIndex = swiper.realIndex;
+            if (buttons[realIndex]) {
+                buttons[realIndex].classList.add('slide-active');
+            }
+        });
+
+        const serviceButtons = document.querySelectorAll('.service__btn');
+
+        function isAnyItemOpen() {
+            return document.querySelector('.service__item_open') !== null;
+        }
+
+        function closeAllItems() {
+            document.querySelectorAll('.service__item').forEach(item => {
+                item.classList.remove('service__item_open');
+            });
+        }
+
+        function openFirstItem() {
+            const firstItem = document.querySelector('.service__item');
+            if (firstItem) {
+                firstItem.classList.add('service__item_open');
+            }
+        }
+
+        function ensureOneItemIsOpen() {
+            if (!isAnyItemOpen()) {
+                openFirstItem();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            openFirstItem();
+        });
+
+        serviceButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const serviceItem = this.closest('.service__item');
+                const isOpen = serviceItem.classList.contains('service__item_open');
+
+                closeAllItems();
+
+                if (!isOpen) {
+                    serviceItem.classList.add('service__item_open');
+                } else {
+                    openFirstItem();
+                }
+            });
+        });;
     </script>
 </body>
 
