@@ -63,188 +63,29 @@ body {
     }
 }
 
+.no-scroll {
+    overflow: hidden;
+}
+
 .header-banner-combo {
     position: relative;
     width: 100%;
-    height: 100%;
+    height: 1024px;
     margin-bottom: 60px;
 
-    &::before {
-        content: '';
-        width: 100%;
-        height: 100%;
-        background-image: $color-gradient;
-        position: absolute;
-        left: 0;
-        top: 0;
-        z-index: 2;
+    @include vp-1024() {
+        height: 695px;
     }
 
-    .bannerSwiper {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        left: 0;
-        top: 0;
-        z-index: 1;
-    }
-
-    &__swiper-wrapper {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        left: 0;
-        top: 0;
-
-        img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-    }
-
-
-    .bannerSwiper-pagination {
-        position: absolute;
-        bottom: 81px;
-        left: 0;
-        z-index: 10;
-        text-align: center;
-
-        @include vp-1024() {
-            bottom: 53px;
-        }
-
-        @include vp-767() {
-            bottom: 39px;
-        }
-    }
-
-    .swiper-pagination-bullet {
-        height: 4px;
-        width: 270px;
-        border-radius: 0;
-        opacity: 1;        
-        background: $color-cream;
-        background-color: $color-cream;
-        outline: none;
-        transition: background-color $transition-300;
-
-        @include vp-1024() {
-            max-width: 233px;
-        }
-
-        @include vp-767() {
-            max-width: 57px;
-        }
-
-        &:hover,
-        &:focus-visible {
-            background-color: $color-coral-pink;
-
-            @include vp-767() {
-                background-color: $color-white;
-            }
-        }
-    }
-
-    .swiper-pagination-bullet-active {
-        background-color: $color-white;
-        position: relative;
-
-        &::after {
-            content: "";
-            display: inline-block;
-            width: 70px;
-            height: 4px;
-            background-color: $color-coral-pink;
-            position: absolute;
-            top: 0;
-            left: 0;
-
-            @include vp-1024() {
-                width: 64px;
-            }
-
-            @include vp-767() {
-                width: 100%;
-            }
-        }
-    }
-
-    .swiper-horizontal>.swiper-pagination-bullets,
-    .swiper-pagination-horizontal.swiper-pagination-bullets {
-        .swiper-pagination-bullet {
-            margin: 0 15px;
-
-            @include vp-1024() {
-                margin: 0 10px;
-            }
-        }
-    }
-
-    .append-buttons {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 30px;
-        position: absolute;
-        bottom: 20px;
-        left: 0;
-        width: 100%;
-        z-index: 10;
-
-        @include vp-1024() {
-            gap: 20px;
-            bottom: 14px;
-        }
-    }
-
-    .slide {
-        max-width: 270px;
-        width: 100%;
-        @include font(18px, 21px, 500);
-        text-transform: uppercase;
-        color: $color-cream;
-        text-align: left;
-        text-decoration: none;
-        outline: none;
-        transition: color $transition-300;
-
-        &-active {
-            color: $color-white;
-        }
-
-
-        @include vp-1024() {
-            max-width: 233px;
-            @include font(14px, 16px, 500);
-        }
-
-        @include vp-767() {
-            display: none;
-        }
-
-        span {
-            @include font(36px, 42px, 700);
-            text-transform: uppercase;
-            padding-right: 5px;
-
-            @include vp-1024() {
-                @include font(24px, 28px, 700)
-            }
-        }
-
-        &:hover, &:focus-visible {
-            color: $color-coral-pink;
-        }
+    @include vp-767() {
+        height: 574px;
     }
 }
 
 .header {
     padding: 42px 0 27px;
     position: relative;
-    z-index: 5;
+    z-index: 30;
 
     @include vp-1024() {
         padding: 26px 0 11px;
@@ -268,6 +109,7 @@ body {
         justify-content: center;
         width: 98px;
         outline: none;
+        z-index: 50;
 
         @include vp-1024() {
             width: 66px;
@@ -304,12 +146,44 @@ body {
         align-items: center;
         justify-content: flex-end;
 
+
         @include vp-1024() {
             gap: 28px;
         }
 
         @include vp-767() {
             display: none;
+
+            &_active {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 49px;
+                position: fixed;
+                background: url(../../img/img_combo_bg.png) center / cover no-repeat;
+                width: 100%;
+                height: 100vh;
+                top: 0;
+                left: 0;
+                padding: 98px 0;
+                z-index: 40;
+
+                &::before {
+                    content: '';
+                    background-image: $color-gradient;
+                    width: 100%;
+                    position: absolute;
+                    height: 100vh;
+                    top: 0;
+                    left: 0;
+                }
+
+                .nav__list {
+                    flex-direction: column;
+                    gap: 49px;
+                }
+            }
         }
     }
 
@@ -359,6 +233,22 @@ body {
             width: 24px;
             height: 18px;
             margin-right: 17px;
+
+            .header__close-icon {
+                display: none;
+            }
+        }
+
+        &_active {
+            z-index: 50;
+
+            .header__burger-icon {
+                display: none;
+            }
+
+            .header__close-icon {
+                display: block;
+            }
         }
     }
 }
@@ -426,35 +316,247 @@ body {
 }
 
 .banner {
-    padding: 71px 0 49px;
-    text-align: center;
-    color: $color-white;
-    position: relative;
-    z-index: 5;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
 
-    @include vp-1024() {
-        padding: 66px 0;
-    }
 
-    @include vp-767() {
-        padding: 42px 0;
-    }
-
-    .container {
+    .swiper-slide {
         position: relative;
+        height: 100%;
+
+        &::before {
+            content: '';
+            width: 100%;
+            height: 100%;
+            background-image: $color-gradient;
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 1;
+        }
     }
 
-    &__heading {
-        margin-bottom: 130px;
+    .swiper-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: relative;
+        z-index: 0;
+    }
+
+    .bannerSwiper {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 1;
+        padding: 71px 0 49px;
+        text-align: center;
+        color: $color-white;
 
         @include vp-1024() {
-            margin-bottom: 70px;
+            padding: 66px 0;
         }
 
         @include vp-767() {
-            margin-bottom: 55px;
+            padding: 42px 0;
         }
     }
+
+    .bannerSwiper__swiper-wrapper {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .bannerSwiper-pagination {
+        position: absolute;
+        bottom: 81px;
+        left: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        gap: 30px;
+
+        @include vp-1024() {
+            bottom: 53px;
+            gap: 20px;
+        }
+
+        @include vp-767() {
+            bottom: 39px;
+        }
+    }
+
+    .swiper-pagination-bullet {
+        height: 4px;
+        width: 270px;
+        border-radius: 0;
+        opacity: 1;
+        background: $color-cream;
+        background-color: $color-cream;
+        outline: none;
+        transition: background-color $transition-300;
+        display: block;
+
+        @include vp-1024() {
+            max-width: 233px;
+        }
+
+        @include vp-767() {
+            max-width: 57px;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: $color-coral-pink;
+
+            @include vp-767() {
+                background-color: $color-white;
+            }
+        }
+    }
+
+    .swiper-pagination-bullet-active {
+        background-color: $color-white;
+        position: relative;
+
+        &::after {
+            content: "";
+            display: inline-block;
+            width: 70px;
+            height: 4px;
+            background-color: $color-coral-pink;
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            @include vp-1024() {
+                width: 64px;
+            }
+
+            @include vp-767() {
+                width: 100%;
+            }
+        }
+    }
+
+    .swiper-horizontal>.swiper-pagination-bullets,
+    .swiper-pagination-horizontal.swiper-pagination-bullets {
+        .swiper-pagination-bullet {
+            margin: 0;
+        }
+    }
+
+    .append-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        width: 100%;
+        z-index: 20;
+
+        @include vp-1024() {
+            gap: 20px;
+            bottom: 14px;
+        }
+    }
+
+    .slide {
+        max-width: 270px;
+        width: 100%;
+        @include font(18px, 21px, 500);
+        text-transform: uppercase;
+        color: $color-cream;
+        text-align: left;
+        text-decoration: none;
+        outline: none;
+        transition: color $transition-300;
+
+        &-active {
+            color: $color-white;
+        }
+
+        @include vp-1024() {
+            max-width: 233px;
+            @include font(14px, 16px, 500);
+        }
+
+        @include vp-767() {
+            display: none;
+        }
+
+        span {
+            @include font(36px, 42px, 700);
+            text-transform: uppercase;
+            padding-right: 5px;
+
+            @include vp-1024() {
+                @include font(24px, 28px, 700)
+            }
+        }
+
+        &:hover, &:focus-visible {
+            color: $color-coral-pink;
+        }
+    }
+
+    &__heading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 10;
+        color: $color-white;
+        padding-bottom: 30px;
+
+        @include vp-1024() {
+            padding-bottom: 20px;
+        }
+
+        @include vp-767() {
+            width: 100%;
+            padding: 0 16px 8px;
+        }
+
+        &_text {
+            .banner__title {
+                @include font(96px, 117px, 700);
+
+                @include vp-1024() {
+                    @include font(48px, 59px, 700);
+                }
+
+                @include vp-767() {
+                    margin: 0 auto 60px;
+                    @include font(30px, 34px, 700);
+
+                    &::before {
+                        transform: translate(-50%, 30px);
+                    }
+                }
+            }
+        }
+    }
+
 
     &__suptitle {
         font-family: $heading-font;
@@ -514,8 +616,25 @@ body {
                 transform: translate(-50%, 63px);
             }
         }
+
+
     }
 
+    &__text {
+        @include font(24px, 28px, 500);
+        margin-bottom: 40px;
+
+        @include vp-1024() {
+            @include font(18px, 20px, 500);
+            margin-bottom: 30px;
+        }
+
+        @include vp-767() {
+            @include font(12px, 16px, 500);
+            margin-bottom: 20px;
+
+        }
+    }
 
     &__btn {
         border: 4px solid $color-white;
@@ -552,66 +671,6 @@ body {
             border-color: $color-golden-beige;
         }
     }
-
-    &__list {
-        list-style: none;
-        counter-reset: custom-counter;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 30px;
-
-        @include vp-1024() {
-            gap: 20px;
-        }
-    }
-
-    &__item {
-        counter-increment: custom-counter;
-        position: relative;
-        max-width: 270px;
-
-        width: 100%;
-        padding: 38px 0 4px 44px;
-        @include font(18px, 21px, 500);
-        text-transform: uppercase;
-        color: $color-cream;
-        text-align: left;
-
-        @include vp-1024() {
-            max-width: 233px;
-            padding: 24px 0 2px 31px;
-            @include font(14px, 16px, 500);
-        }
-
-        @include vp-767() {
-            max-width: 57px;
-            padding: 0;
-        }
-
-        & span {
-            @include vp-767() {
-                display: none;
-            }
-        }
-
-        &::before {
-            content: counter(custom-counter, decimal-leading-zero);
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            @include font(36px, 42px, 700);
-            text-transform: uppercase;
-
-            @include vp-1024() {
-                @include font(24px, 28px, 700)
-            }
-
-            @include vp-767() {
-                display: none;
-            }
-        }
-    }
 }
 
 .about {
@@ -633,7 +692,7 @@ body {
         }
     }
 
-    &__gallery {
+    &__list {
         display: flex;
         gap: 30px;
         align-items: center;
@@ -650,7 +709,7 @@ body {
         }
     }
 
-    &__gallery-link {
+    &__link {
         max-width: 370px;
         width: 100%;
         aspect-ratio: 370/338;
@@ -661,18 +720,18 @@ body {
 
         &:hover,
         &:focus-visible {
-            .about__gallery-decoration {
+            .about__content {
                 opacity: 1;
                 transform: translate(-16px, -16px);
             }
 
-            .about__gallery-img {
+            .about__img {
                 opacity: 0;
             }
         }
 
         &:active {
-            .about__gallery-decoration {
+            .about__content {
                 opacity: 1;
             }
         }
@@ -683,7 +742,7 @@ body {
 
             &:hover,
             &:focus-visible {
-                .about__gallery-decoration {
+                .about__content {
                     transform: translate(-7px, -6px);
                 }
             }
@@ -695,19 +754,19 @@ body {
 
             &:hover,
             &:focus-visible {
-                .about__gallery-decoration {
+                .about__content {
                     color: $color-mint;
                     transform: unset;
                 }
 
-                .about__gallery-img {
+                .about__img {
                     opacity: 1;
                 }
             }
         }
     }
 
-    &__gallery-decoration {
+    &__content {
         width: 100%;
         height: 100%;
         background-image: $color-gradient;
@@ -739,22 +798,33 @@ body {
         }
     }
 
-    &__gallery-svg {
+    &__wrapper-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 40px;
         height: 40px;
 
         @include vp-1024() {
             width: 34px;
             height: 34px;
+
+            svg {
+                transform: scale(0.83);
+            }
         }
 
         @include vp-767() {
             width: 31px;
             height: 31px;
+
+            svg {
+                transform: scale(0.75);
+            }
         }
     }
 
-    &__gallery-text {
+    &__text {
         @include font(24px, 28px, 500);
         text-transform: uppercase;
 
@@ -768,7 +838,7 @@ body {
         }
     }
 
-    &__gallery-img {
+    &__img {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -953,7 +1023,7 @@ body {
         gap: 20px;
     }
 
-    &__icon {
+    &__wrapper-icon {
         width: 70px;
         height: 70px;
         display: flex;
@@ -1240,7 +1310,7 @@ body {
         }
     }
 
-    &__icon {
+    &__wrapper-icon {
         width: 42px;
         height: 42px;
         display: flex;
@@ -1370,7 +1440,7 @@ body {
 }
 
 .team {
-    margin-bottom: 84px;
+    margin-bottom: 88px;
 
     @include vp-1024() {
         margin-bottom: 58px;
@@ -1533,7 +1603,7 @@ body {
 .partners {
     background-color: $color-gray;
     margin-bottom: 120px;
-    padding: 41px 0;
+    padding: 63px 0;
 
     @include vp-1024() {
         margin-bottom: 76px;
@@ -1542,47 +1612,24 @@ body {
 
     @include vp-767() {
         margin-bottom: 46px;
-        padding: 30px 0 20px;
+        padding: 43px 0;
     }
 
     &__list {
         list-style-type: none;
         display: grid;
-        gap: 40px;
+        gap: 88px;
         grid-template-columns: repeat(6, 1fr);
         justify-content: space-between;
         justify-items: center;
 
         @include vp-767() {
             grid-template-columns: 1fr 1fr;
-            gap: 0;
+            gap: 30px;
         }
     }
 
     &__item {
-        width: 129px;
-        aspect-ratio: 1/1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        @include vp-1024() {
-            width: 87px;
-            height: 87px;
-
-            svg {
-                transform: scale(0.67);
-            }
-
-            &:nth-child(1),
-            &:nth-child(2),
-            &:nth-child(6) {
-                svg {
-                    transform: scale(1);
-                }
-            }
-        }
-
         @include vp-767() {
             &:nth-child(5) {
                 grid-column: 1 / 3;
@@ -1597,6 +1644,40 @@ body {
             &:nth-child(3) {
                 grid-column: 2 / 3;
                 grid-row: 3 / 4;
+            }
+        }
+    }
+
+    &__link {
+        width: 82px;
+        height: 81px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        outline: none;
+
+        svg path{
+            transition: fill $transition-300;
+        }
+
+        @include vp-1024() {
+            width: 55px;
+            height: 55px;
+
+            svg {
+                transform: scale(0.8);
+            }
+        }
+
+        &:hover, &:focus-visible {
+            svg path {
+                fill: $color-medium-mint;
+            }
+        }
+
+        &:active {
+            svg path {
+                fill: $color-dark-mint;
             }
         }
     }
@@ -2513,7 +2594,7 @@ body {
         }
 
         @include vp-767() {
-            text-align: center;            
+            text-align: center;
         }
     }
 
@@ -2748,7 +2829,7 @@ body {
         }
 
         @include vp-767() {
-            max-width: 100%;            
+            max-width: 100%;
         }
 
         &:hover,
