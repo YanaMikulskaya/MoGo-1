@@ -733,7 +733,7 @@ body {
   color: #FFFFFF;
   display: flex;
   opacity: 0;
-  padding-top: 13px;
+  padding: 13px;
   transition: all linear 0.3s;
 }
 @media (max-width: 1024px) {
@@ -1034,8 +1034,6 @@ body {
   }
 }
 .card__info {
-  display: flex;
-  flex-direction: column;
   color: #2D3033;
   padding: 8px 0;
 }
@@ -1609,7 +1607,7 @@ body {
 @media (max-width: 1024px) {
   .partners {
     margin-bottom: 76px;
-    padding: 30px 0;
+    padding: 45px 0;
   }
 }
 @media (max-width: 767px) {
@@ -1625,6 +1623,11 @@ body {
   grid-template-columns: repeat(6, 1fr);
   justify-content: space-between;
   justify-items: center;
+}
+@media (max-width: 1024px) {
+  .partners__list {
+    gap: 50px;
+  }
 }
 @media (max-width: 767px) {
   .partners__list {
@@ -2509,20 +2512,19 @@ body {
   gap: 19px;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 44px;
   outline: none;
   transition: color linear 0.3s;
 }
 .blog__link:hover, .blog__link:focus-visible {
   color: #87D2C4;
 }
-.blog__link:hover::before, .blog__link:focus-visible::before {
+.blog__link:hover .blog__title::before, .blog__link:focus-visible .blog__title::before {
   background-color: #87D2C4;
 }
 .blog__link:active {
   color: #5C958A;
 }
-.blog__link:active::before {
+.blog__link:active .blog__title::before {
   background-color: #5C958A;
 }
 @media (max-width: 1024px) {
@@ -2535,28 +2537,6 @@ body {
   .blog__link {
     padding-bottom: 51px;
     gap: 26px;
-  }
-}
-.blog__link::before {
-  content: "";
-  display: inline-block;
-  width: 170px;
-  height: 4px;
-  background-color: #F38281;
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  transition: background-color linear 0.3s;
-}
-@media (max-width: 1024px) {
-  .blog__link::before {
-    width: 147px;
-  }
-}
-@media (max-width: 767px) {
-  .blog__link::before {
-    width: 134px;
   }
 }
 .blog__icon {
@@ -2595,6 +2575,28 @@ body {
     font-size: 24px;
     line-height: 28px;
     font-weight: 900;
+  }
+}
+.blog__title::before {
+  content: "";
+  display: inline-block;
+  width: 170px;
+  height: 4px;
+  background-color: #F38281;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: background-color linear 0.3s;
+}
+@media (max-width: 1024px) {
+  .blog__title::before {
+    width: 147px;
+  }
+}
+@media (max-width: 767px) {
+  .blog__title::before {
+    width: 134px;
   }
 }
 

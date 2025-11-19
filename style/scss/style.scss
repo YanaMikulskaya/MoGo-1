@@ -780,7 +780,7 @@ body {
         color: $color-white;
         display: flex;
         opacity: 0;
-        padding-top: 13px;
+        padding: 13px;
         transition: all $transition-300;
 
         @include vp-1024() {
@@ -1047,8 +1047,6 @@ body {
     }
 
     &__info {
-        display: flex;
-        flex-direction: column;
         color: $color-dark-gray;
         padding: 8px 0;
 
@@ -1607,7 +1605,7 @@ body {
 
     @include vp-1024() {
         margin-bottom: 76px;
-        padding: 30px 0;
+        padding: 45px 0;
     }
 
     @include vp-767() {
@@ -1622,6 +1620,10 @@ body {
         grid-template-columns: repeat(6, 1fr);
         justify-content: space-between;
         justify-items: center;
+
+        @include vp-1024() {
+            gap: 50px;
+        }        
 
         @include vp-767() {
             grid-template-columns: 1fr 1fr;
@@ -1656,7 +1658,7 @@ body {
         justify-content: center;
         outline: none;
 
-        svg path{
+        svg path {
             transition: fill $transition-300;
         }
 
@@ -1669,7 +1671,8 @@ body {
             }
         }
 
-        &:hover, &:focus-visible {
+        &:hover,
+        &:focus-visible {
             svg path {
                 fill: $color-medium-mint;
             }
@@ -2458,8 +2461,7 @@ body {
         display: flex;
         gap: 19px;
         flex-direction: column;
-        align-items: center;
-        padding-bottom: 44px;
+        align-items: center;        
         outline: none;
         transition: color $transition-300;
 
@@ -2467,7 +2469,7 @@ body {
         &:focus-visible {
             color: $color-medium-mint;
 
-            &::before {
+            .blog__title::before {
                 background-color: $color-medium-mint;
             }
         }
@@ -2475,7 +2477,7 @@ body {
         &:active {
             color: $color-dark-mint;
 
-            &::before {
+            .blog__title::before {
                 background-color: $color-dark-mint;
             }
         }
@@ -2490,26 +2492,7 @@ body {
             gap: 26px;
         }
 
-        &::before {
-            content: '';
-            display: inline-block;
-            width: 170px;
-            height: 4px;
-            background-color: $color-coral-pink;
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            transition: background-color $transition-300;
 
-            @include vp-1024() {
-                width: 147px;
-            }
-
-            @include vp-767() {
-                width: 134px;
-            }
-        }
     }
 
     &__icon {
@@ -2544,6 +2527,27 @@ body {
 
         @include vp-1024() {
             @include font(24px, 28px, 900);
+        }
+
+        &::before {
+            content: '';
+            display: inline-block;
+            width: 170px;
+            height: 4px;
+            background-color: $color-coral-pink;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: background-color $transition-300;
+
+            @include vp-1024() {
+                width: 147px;
+            }
+
+            @include vp-767() {
+                width: 134px;
+            }
         }
     }
 }
